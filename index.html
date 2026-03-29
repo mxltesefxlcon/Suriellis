@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Suriellis Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="toolbar">
+        <h3>Suriellis</h3>
+        <div class="tool-group">
+            <label>Color</label>
+            <input type="color" id="colorPicker" value="#000000">
+        </div>
+        <div class="tool-group">
+            <label>Brush Size</label>
+            <input type="range" id="brushSize" min="1" max="100" value="10">
+        </div>
+        <div class="tool-group">
+            <label>Brush Type</label>
+            <select id="brushType">
+                <option value="normal">Hard Pen</option>
+                <option value="airbrush">Airbrush</option>
+            </select>
+        </div>
+        <div class="tool-group">
+            <label>Stabilizer</label>
+            <input type="range" id="stabilizer" min="1" max="20" value="5">
+        </div>
+        <div class="tool-group">
+            <label>Zoom</label>
+            <input type="range" id="zoomRange" min="0.2" max="3" step="0.1" value="1">
+        </div>
+        <hr>
+        <div class="button-grid">
+            <button onclick="setMode('draw')" id="drawBtn" class="active-mode">🖌️ Brush</button>
+            <button onclick="setMode('erase')" id="eraseBtn">🧽 Eraser</button>
+            <button onclick="undo()">↩ Undo</button>
+            <button onclick="redo()">↪ Redo</button>
+            <button onclick="addNewLayer()">➕ Layer</button>
+            <button onclick="clearCurrentLayer()" style="background: #800;">🗑️ Clear</button>
+            <button onclick="saveArt()" style="background: #28a745; grid-column: span 2;">💾 Save Art</button>
+        </div>
+        <hr>
+        <label>Layers</label>
+        <div id="layer-list"></div>
+    </div>
+    
+    <div id="canvas-viewport">
+        <div id="canvas-container">
+            <div id="white-paper"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
